@@ -90,10 +90,11 @@ fuzz-money: ## Fuzz the fixed-point money parser
 	$(GO) test ./internal/money/ -run=xxx -fuzz=FuzzParseNeverPanics -fuzztime=$(FUZZTIME)
 
 .PHONY: fuzz-intent
-fuzz-intent: ## Fuzz the intent amount normaliser, tokenizer, and verifier
+fuzz-intent: ## Fuzz the intent amount normaliser, tokenizer, verifier, and the grammar decoder against it
 	$(GO) test ./api/intent/ -run=xxx -fuzz=FuzzNormalizeAmount -fuzztime=$(FUZZTIME)
 	$(GO) test ./api/intent/ -run=xxx -fuzz=FuzzTokenize -fuzztime=$(FUZZTIME)
 	$(GO) test ./api/intent/ -run=xxx -fuzz=FuzzVerifyNeverPanics -fuzztime=$(FUZZTIME)
+	$(GO) test ./api/decoder/ -run=xxx -fuzz=FuzzGrammarIsAlwaysGrounded -fuzztime=$(FUZZTIME)
 
 .PHONY: tidy
 tidy: ## Sync go.mod and go.sum
