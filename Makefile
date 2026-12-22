@@ -84,6 +84,11 @@ cover: ## Tests with a coverage report at coverage.html
 	$(GO) tool cover -html=coverage.out -o coverage.html
 	@echo "wrote coverage.html"
 
+.PHONY: fuzz-envelopes
+fuzz-envelopes: ## Fuzz the envelope describer and the SEP-10 challenge readers
+	$(GO) test ./settlement/ -run=xxx -fuzz=FuzzDescribeNeverPanics -fuzztime=$(FUZZTIME)
+	$(GO) test ./identity/ -run=xxx -fuzz=FuzzChallengeReaderNeverPanics -fuzztime=$(FUZZTIME)
+
 .PHONY: fuzz-money
 fuzz-money: ## Fuzz the fixed-point money parser
 	$(GO) test ./internal/money/ -run=xxx -fuzz=FuzzStringRoundTrip -fuzztime=$(FUZZTIME)
