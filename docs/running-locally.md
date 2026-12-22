@@ -95,7 +95,13 @@ by position in that order when it has no headings.
 ```bash
 STELFIN_DATABASE_URL=… go run ./cmd/stelfinctl orgs
 STELFIN_DATABASE_URL=… go run ./cmd/stelfinctl suspend 7     # and: resume 7
+go run ./cmd/stelfinctl config check   # validate the environment, print it redacted
 ```
+
+`config check` loads the configuration exactly as the server does and prints it
+with every secret reduced to whether it is set. It exits 1 with the validation
+error when something is wrong, and it never connects to the database, so it can
+run in a deploy pipeline before the database is reachable.
 
 Or, without a restart: set `STELFIN_READONLY_FILE=/run/stelfin/readonly`, and
 `touch` that file to stop everything, `rm` it to resume.
