@@ -530,6 +530,10 @@ What it does not cover, stated so nobody finds it out:
   put to the signers; the policy decides who must sign.
 - The approve page shows the network's weight. Whether the policy is met is
   said in chat: `/approve`, and `/execute` when it holds a payment back.
+  `GET /v1/proposal` already returns it, as a `policy` object sent only when
+  the treasury has one: the version, the signers and role it asks for and has,
+  the unlisted payees, whether it is met, and in `blocked` a sentence saying
+  why it refuses the payment outright. The page does not show it yet.
 
 ### What is next
 
